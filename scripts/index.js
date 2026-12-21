@@ -1,3 +1,4 @@
+import { setEventListeners, resetFormValidation } from "./validate.js";
 let initialCards = [
   {
     name: "Valle de Yosemite",
@@ -25,43 +26,63 @@ let initialCards = [
   }
 ];
 
-
+// ================================================================
 const editProfileButton = document.querySelector(".profile__edit-button");
 const editProfileModal = document.querySelector("#edit-popup");
 const editProfileForm = document.querySelector(".popup__form");
-const nameField = editProfileForm.querySelector(".popup__input_type_name");
-const descriptionField = editProfileForm.querySelector(".popup__input_type_description");
+const editProfileNameInput = editProfileForm.querySelector(".popup__input_type_name");
+const editProfileDescriptionInput = editProfileForm.querySelector(".popup__input_type_description");
 const closeEditProfileButton = editProfileModal.querySelector(".popup__close");
+const submitEditProfileButton = editProfileForm.querySelector(".popup__button");
+// ================================================================
 const profileTitle = document.querySelector(".profile__title");
 const profileDescription = document.querySelector(".profile__description");
+// ================================================================
 const cardTemplate = document.querySelector("#card__template").content.querySelector(".card");
 const cardContainer = document.querySelector(".cards__list");
 const newCardButton = document.querySelector(".profile__add-button");
 const newCardModal = document.querySelector("#new-card-popup");
 const newCardForm = newCardModal.querySelector(".popup__form");
+const newCardNameInput = newCardForm.querySelector(".popup__input_type_card-name");
+const newCardUrlInput = newCardForm.querySelector(".popup__input_type_url");
 const closeNewCardModalButton = newCardModal.querySelector(".popup__close");
+const submitNewCardModalButton = newCardModal.querySelector(".popup__button");
+// ================================================================
 const imageModal = document.querySelector("#image-popup");
 const closeImageModalButton = imageModal.querySelector(".popup__close");
 const popupImage = imageModal.querySelector(".popup__image");
 const popupCaption = imageModal.querySelector(".popup__caption");
+// ================================================================
+
+const editProfileInputs = [editProfileNameInput, editProfileDescriptionInput];
+const newCardInputs = [newCardNameInput, newCardUrlInput];
 
 function openModal (element) {
   element.classList.add("popup_is-opened");
+  document.addEventListener("keyup", handleEscape);
 }
 
 function closeModal (element) {
   element.classList.remove("popup_is-opened");
+  document.removeEventListener("keyup", handleEscape);
 };
 
 function fillProfileForm () {
-  nameField.value = profileTitle.textContent;
-  descriptionField.value = profileDescription.textContent;
+  editProfileNameInput.value = profileTitle.textContent;
+  editProfileDescriptionInput.value = profileDescription.textContent;
 };
 
 function handleOpenEditModal () {
   openModal(editProfileModal);
   fillProfileForm();
+  resetFormValidation(editProfileInputs, editProfileForm, submitEditProfileButton);
 };
+
+function handleOpenCardModal () {
+  openModal(newCardModal);
+  newCardForm.reset();
+  resetFormValidation(newCardInputs, newCardForm, submitNewCardModalButton);
+}
 
 function handleProfileFormSubmit(evt) {
   evt.preventDefault();
@@ -123,12 +144,12 @@ function handleCardFormSubmit (event) {
 };
 
 editProfileButton.addEventListener("click", function() {
-  console.log("clicked on edit profile button");
+  // console.log("clicked on edit profile button");
   handleOpenEditModal();
 });
 
 closeEditProfileButton.addEventListener("click", function() {
-  console.log("clicked on close profile modal button");
+  // console.log("clicked on close profile modal button");
   closeModal(editProfileModal);
 });
 
@@ -140,7 +161,7 @@ initialCards.forEach(card => {
 });
 
 newCardButton.addEventListener("click", () => {
-  openModal(newCardModal);
+  handleOpenCardModal();
 });
 
 closeNewCardModalButton.addEventListener("click", () => {
@@ -152,3 +173,22 @@ newCardForm.addEventListener("submit", handleCardFormSubmit);
 closeImageModalButton.addEventListener("click", () => {
   closeModal(imageModal);
 })
+
+
+document.querySelectorAll(".popup").forEach(element => {
+  element.addEventListener("click", (event) => {
+    if (event.target === event.currentTarget) {
+      closeModal(element);
+    }
+  });
+});
+
+function handleEscape (event) {
+  if (event.key === "Escape") {
+    const modal = document.querySelector(".popup_is-opened");
+    closeModal(modal);
+  }
+};
+
+setEventListeners(editProfileInputs, editProfileForm, submitEditProfileButton);
+setEventListeners(newCardInputs, newCardForm, submitNewCardModalButton);

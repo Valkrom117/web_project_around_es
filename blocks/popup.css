@@ -117,6 +117,33 @@
   margin: 0;
 }
 
+.popup__field  {
+  position: relative;
+}
+
+.popup__error {
+  padding-top: 8px;
+  color: red;
+  display: block;
+  visibility: hidden;
+
+}
+
+.popup__error_visible {
+  visibility: visible;
+}
+
+.popup__input_type_error {
+  border-color: red;
+  border-bottom-width: 2px;
+}
+
+.popup__button:disabled {
+  background: gray;
+  color: white;
+  cursor: not-allowed;
+}
+
 @media screen and (max-width: 544px) {
   .popup {
     bottom: 112px;
