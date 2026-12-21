@@ -68,3 +68,11 @@
 .card__like-button_is-active {
   background: transparent url("../images/like-active.svg") no-repeat;
 }
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+.card__image:hover {
+  cursor: pointer;
+}

@@ -31,7 +31,7 @@ export function setEventListeners (inputList, form, button) {
   });
 }
 
-export function resetFormValidation (inputList, form, button) {
+export function resetValidation (inputList, form, button) {
   inputList.forEach(input => {
     hideInputError(input, form);
   });

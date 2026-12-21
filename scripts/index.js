@@ -1,5 +1,5 @@
-import { setEventListeners, resetFormValidation } from "./validate.js";
-let initialCards = [
+import { setEventListeners, resetValidation } from "./validate.js";
+const initialCards = [
   {
     name: "Valle de Yosemite",
     link: "https://practicum-content.s3.us-west-1.amazonaws.com/web-code/moved_yosemite.jpg"
@@ -32,7 +32,6 @@ const editProfileModal = document.querySelector("#edit-popup");
 const editProfileForm = document.querySelector(".popup__form");
 const editProfileNameInput = editProfileForm.querySelector(".popup__input_type_name");
 const editProfileDescriptionInput = editProfileForm.querySelector(".popup__input_type_description");
-const closeEditProfileButton = editProfileModal.querySelector(".popup__close");
 const submitEditProfileButton = editProfileForm.querySelector(".popup__button");
 // ================================================================
 const profileTitle = document.querySelector(".profile__title");
@@ -45,11 +44,9 @@ const newCardModal = document.querySelector("#new-card-popup");
 const newCardForm = newCardModal.querySelector(".popup__form");
 const newCardNameInput = newCardForm.querySelector(".popup__input_type_card-name");
 const newCardUrlInput = newCardForm.querySelector(".popup__input_type_url");
-const closeNewCardModalButton = newCardModal.querySelector(".popup__close");
 const submitNewCardModalButton = newCardModal.querySelector(".popup__button");
 // ================================================================
 const imageModal = document.querySelector("#image-popup");
-const closeImageModalButton = imageModal.querySelector(".popup__close");
 const popupImage = imageModal.querySelector(".popup__image");
 const popupCaption = imageModal.querySelector(".popup__caption");
 // ================================================================
@@ -65,34 +62,44 @@ function openModal (element) {
 function closeModal (element) {
   element.classList.remove("popup_is-opened");
   document.removeEventListener("keyup", handleEscape);
-};
+}
 
 function fillProfileForm () {
   editProfileNameInput.value = profileTitle.textContent;
   editProfileDescriptionInput.value = profileDescription.textContent;
-};
+}
 
 function handleOpenEditModal () {
   openModal(editProfileModal);
   fillProfileForm();
-  resetFormValidation(editProfileInputs, editProfileForm, submitEditProfileButton);
-};
+  resetValidation(editProfileInputs, editProfileForm, submitEditProfileButton);
+}
 
 function handleOpenCardModal () {
   openModal(newCardModal);
   newCardForm.reset();
-  resetFormValidation(newCardInputs, newCardForm, submitNewCardModalButton);
+  resetValidation(newCardInputs, newCardForm, submitNewCardModalButton);
 }
 
-function handleProfileFormSubmit(evt) {
-  evt.preventDefault();
-  let nameInput = evt.target.querySelector(".popup__input_type_name")
-  let jobInput = evt.target.querySelector(".popup__input_type_description")
+function handleCardFormSubmit (event) {
+  event.preventDefault();
+  renderCard(newCardNameInput.value, newCardUrlInput.value, cardContainer);
+  closeModal(newCardModal);
+}
 
-  profileTitle.textContent = nameInput.value;
-  profileDescription.textContent = jobInput.value;
+function handleProfileFormSubmit(event) {
+  event.preventDefault();
+  profileTitle.textContent = editProfileNameInput.value;
+  profileDescription.textContent = editProfileDescriptionInput.value;
   closeModal(editProfileModal);
-};
+}
+
+function handleEscape (event) {
+  if (event.key === "Escape") {
+    const modal = document.querySelector(".popup_is-opened");
+    closeModal(modal);
+  }
+}
 
 function getCardElement (data) {
   if (!data) {
@@ -103,7 +110,7 @@ function getCardElement (data) {
   const cardElement = cardTemplate.cloneNode(true);
   const imageElement = cardElement.querySelector(".card__image");
   imageElement.src = data.link || "images/placeholder.jpg"
-  imageElement.alt = data.name || "Sin titulo";
+  imageElement.alt = data.name || "Sin título";
   imageElement.addEventListener("click", handleImageModalOpen);
 
   function handleImageModalOpen () {
@@ -111,10 +118,10 @@ function getCardElement (data) {
     popupImage.alt = imageElement.alt;
     popupCaption.textContent = imageElement.alt;
     openModal(imageModal);
-  }
+  };
 
   const nameElement = cardElement.querySelector(".card__title");
-  nameElement.textContent = data.name || "Sin titulo";
+  nameElement.textContent = data.name || "Sin título";
 
   const likeButton = cardElement.querySelector(".card__like-button");
   likeButton.addEventListener("click", () => {
@@ -133,62 +140,36 @@ function renderCard (nameParam, linkParam, cardContainer) {
   cardContainer.prepend(getCardElement({name: nameParam, link: linkParam}));
 };
 
-function handleCardFormSubmit (event) {
-  event.preventDefault();
-  const newName = newCardForm.querySelector(".popup__input_type_card-name");
-  const newImage = newCardForm.querySelector(".popup__input_type_url");
-
-  renderCard(newName.value, newImage.value, cardContainer);
-  closeModal(newCardModal);
-
-};
-
 editProfileButton.addEventListener("click", function() {
-  // console.log("clicked on edit profile button");
   handleOpenEditModal();
 });
 
-closeEditProfileButton.addEventListener("click", function() {
-  // console.log("clicked on close profile modal button");
-  closeModal(editProfileModal);
+const modalList = document.querySelectorAll(".popup");
+
+modalList.forEach( modal => {
+  const button = modal.querySelector(".popup__close");
+
+  modal.addEventListener("click", (event) => {
+    if (event.target === event.currentTarget) {
+      closeModal(modal);
+    }
+  });
+  button.addEventListener("click", function() {
+    closeModal(modal);
+  });
 });
 
 editProfileForm.addEventListener("submit", handleProfileFormSubmit);
+newCardForm.addEventListener("submit", handleCardFormSubmit);
 
 initialCards.forEach(card => {
   renderCard(card.name, card.link, cardContainer)
-
 });
 
 newCardButton.addEventListener("click", () => {
   handleOpenCardModal();
 });
 
-closeNewCardModalButton.addEventListener("click", () => {
-  closeModal(newCardModal);
-});
-
-newCardForm.addEventListener("submit", handleCardFormSubmit);
-
-closeImageModalButton.addEventListener("click", () => {
-  closeModal(imageModal);
-})
-
-
-document.querySelectorAll(".popup").forEach(element => {
-  element.addEventListener("click", (event) => {
-    if (event.target === event.currentTarget) {
-      closeModal(element);
-    }
-  });
-});
-
-function handleEscape (event) {
-  if (event.key === "Escape") {
-    const modal = document.querySelector(".popup_is-opened");
-    closeModal(modal);
-  }
-};
 
 setEventListeners(editProfileInputs, editProfileForm, submitEditProfileButton);
 setEventListeners(newCardInputs, newCardForm, submitNewCardModalButton);
