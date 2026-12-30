@@ -4,7 +4,7 @@ export class UserInfo {
   private nameElement: HTMLElement;
   private descriptionElement: HTMLElement;
 
-  constructor(selectors:UserSelectors) {
+  constructor(selectors: UserSelectors) {
     // Lleva al constructor un objeto con los selectores de dos elementos (nombre del usuario y trabajo).
     this.nameElement = document.querySelector(selectors.nameSelector) as HTMLElement;
     this.descriptionElement = document.querySelector(selectors.descriptionSelector) as HTMLElement;
@@ -15,8 +15,7 @@ export class UserInfo {
     const nameValue: string = this.nameElement.textContent;
     const descriptionValue: string = this.descriptionElement.textContent;
 
-    return {name: nameValue, description: descriptionValue};
-
+    return { name: nameValue, description: descriptionValue };
   }
 
   setUserInfo(data: UserData): void {

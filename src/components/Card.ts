@@ -13,6 +13,7 @@ export class Card {
     this.selector = selector;
     this.handleCardClick = handleCardClick;
   }
+
   private getTemplate(): HTMLElement {
     const cardTemplate = document.querySelector(this.selector) as HTMLTemplateElement;
     const cardElement = cardTemplate.content
@@ -28,8 +29,8 @@ export class Card {
       likeButton.classList.toggle("card__like-button_is-active");
     });
     const deleteButton = this.element.querySelector(".card__delete-button") as HTMLButtonElement;
-      deleteButton.addEventListener("click", () => {
-        this.element.remove();
+    deleteButton.addEventListener("click", () => {
+      this.element.remove();
     });
     const imageElement = this.element.querySelector(".card__image") as HTMLImageElement;
     imageElement.addEventListener("click", this.handleCardClick);
@@ -47,9 +48,8 @@ export class Card {
     cardImage.alt = this.name;
     cardTitle.textContent = this.name;
 
-    this.setEventListener()
+    this.setEventListener();
 
     return this.element;
   }
-
 }

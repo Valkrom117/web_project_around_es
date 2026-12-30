@@ -7,14 +7,14 @@ export class PopupWithForm<T> extends Popup {
   private inputs!: NodeListOf<HTMLInputElement>;
   private form!: HTMLFormElement;
 
-  constructor(selector: string, handleSubmitForm: SubmitForm<T> ) {
+  constructor(selector: string, handleSubmitForm: SubmitForm<T>) {
     super(selector);
     this.handleSubmitForm = handleSubmitForm;
     this.form = this.element.querySelector(".popup__form") as HTMLFormElement;
     this.inputs = this.form.querySelectorAll<HTMLInputElement>(".popup__input");
   }
 
-// Lleva un callback del envío del formulario al constructor (crea un tipo para esta función), así como el selector popup.
+  // Lleva un callback del envío del formulario al constructor (crea un tipo para esta función), así como el selector popup.
 
   private getInputValues(): T {
     // Almacena un método privado llamado getInputValues(), que recopila datos de todos los campos de entrada y devuelve un objeto tipado.

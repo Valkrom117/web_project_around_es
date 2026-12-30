@@ -6,7 +6,7 @@ export class FormValidator {
   private inputs: NodeListOf<HTMLInputElement>;
   private button: HTMLButtonElement;
 
-  constructor(config: FormConfig, element:HTMLFormElement ) {
+  constructor(config: FormConfig, element: HTMLFormElement) {
     //Tu constructor tiene dos parámetros. El primer parámetro es un objeto de configuración, y el segundo toma un elemento del formulario (HTMLFormElement) a validar.
     this.config = config;
     this.element = element;
@@ -23,8 +23,8 @@ export class FormValidator {
   }
 
   private setEventListeners(): void {
-    this.inputs.forEach((input)=>{
-      input.addEventListener("input", (event: InputEvent)=>{
+    this.inputs.forEach((input) => {
+      input.addEventListener("input", (event: InputEvent) => {
         if (!input.validity.valid) {
           this.showInputError(input);
         } else {
@@ -56,7 +56,7 @@ export class FormValidator {
 
   resetValidation(): void {
     //Tiene un método público resetValidation(), que limpia los errores visuales de los inputs y actualiza el estado del botón de envío. Utilizarás este método para reiniciar el estado del formulario cada vez que el usuario abra un modal.
-    this.inputs.forEach((input)=>{
+    this.inputs.forEach((input) => {
       this.hideInputError(input);
     });
     this.toggleButtonState();

@@ -13,7 +13,7 @@ export class Section<T> {
     this.selector = selector;
   }
 
-  renderItems():void {
+  renderItems(): void {
     // Almacena un método público que renderiza todos los elementos en la página. La función renderer() renderizará cada elemento.
     this.items.forEach((item) => {
       this.renderer(item);
